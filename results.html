@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Results</title>
+  <style>
+    body {
+      margin:0;
+      font-family:Arial, sans-serif;
+      text-align:center;
+      color:#fff;
+      background:url('website22.jpg') no-repeat center center fixed;
+      background-size:cover;
+    }
+    .box {
+      background:rgba(0,0,0,0.7);
+      padding:50px;
+      margin:100px auto;
+      width:60%;
+      border-radius:10px;
+    }
+    h1 {
+      font-size:2.5em;
+      margin-bottom:20px;
+      color:#ffeb3b;
+    }
+    .back {
+      display:inline-block;
+      margin-top:20px;
+      padding:12px 25px;
+      background:#2196f3;
+      color:#fff;
+      text-decoration:none;
+      border-radius:5px;
+    }
+    .back:hover { background:#1976d2; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>📊 Your Quiz Results</h1>
+    <p id="score"></p>
+    <p id="feedback"></p>
+    <a href="index.html" class="back">⬅ Back to Homepage</a>
+  </div>
+
+  <script>
+    // Get score data saved from quiz
+    const score = localStorage.getItem("quizScore");
+    const setName = localStorage.getItem("quizSet");
+    const total = localStorage.getItem("quizTotal");
+
+    // Show score
+    document.getElementById("score").textContent = `You scored: ${score}/${total} in the ${setName}.`;
+
+    // Feedback summary
+    const percent = (score/total)*100;
+    let feedback="";
+    if(percent===100) feedback="Excellent! Perfect score.";
+    else if(percent>=70) feedback="Great job! You have strong knowledge.";
+    else if(percent>=40) feedback="Not bad, but you can improve.";
+    else feedback="Keep practicing, you’ll get better!";
+    document.getElementById("feedback").textContent = feedback;
+  </script>
+</body>
+</html>

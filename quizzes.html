@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Results Immediately</title>
+  <style>
+    body {
+      margin:0;
+      font-family:Arial, sans-serif;
+      text-align:center;
+      color:#fff;
+      background:url('website24.jpg') no-repeat center center fixed;
+      background-size:cover;
+    }
+    .container {
+      background:rgba(0,0,0,0.7);
+      padding:40px;
+      margin:80px auto;
+      width:80%;
+      border-radius:10px;
+    }
+    h1 { font-size:2.5em; color:#ffeb3b; }
+    .question { margin:20px; padding:15px; background:rgba(255,255,255,0.1); border-radius:8px; text-align:left; }
+    button { padding:10px 20px; margin:5px; cursor:pointer; border:none; border-radius:5px; background:#4caf50; color:#fff; }
+    button:hover { background:#45a049; }
+    .back { display:inline-block; margin-top:20px; padding:12px 25px; background:#2196f3; color:#fff; text-decoration:none; border-radius:5px; }
+    .back:hover { background:#1976d2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Computer Quiz</h1>
+    <div id="quiz"></div>
+    <p id="result"></p>
+
+    <!-- Results section -->
+    <div id="summary" style="display:none;">
+      <h2>📊 Your Results</h2>
+      <p id="score"></p>
+      <p id="feedback"></p>
+    </div>
+
+    <a href="index.html" class="back">⬅ Back to Homepage</a>
+  </div>
+
+  <script>
+    const questions = [
+      { q:"What does CPU stand for?", options:["Central Processing Unit","Computer Personal Unit","Central Program Utility"], answer:0 },
+      { q:"Which company created Windows OS?", options:["Apple","Microsoft","IBM"], answer:1 },
+      { q:"What does HTML stand for?", options:["HyperText Markup Language","HighText Machine Language","Hyper Tool Multi Language"], answer:0 },
+      { q:"Which device is used to input text?", options:["Monitor","Keyboard","Printer"], answer:1 },
+      { q:"What is the difference between RAM and ROM?", options:["RAM is temporary, ROM is permanent","RAM is permanent, ROM is temporary","Both are permanent"], answer:0 }
+    ];
+
+    let current=0, score=0;
+
+    function loadQuestion(){
+      if(current<questions.length){
+        document.getElementById("quiz").innerHTML=`
+          <div class="question">
+            <p>${questions[current].q}</p>
+            ${questions[current].options.map((opt,i)=>`<button onclick="checkAnswer(${i})">${opt}</button>`).join("")}
+          </div>`;
+      } else {
+        // Show results immediately
+        document.getElementById("quiz").innerHTML="<h2>Quiz Finished!</h2>";
+        document.getElementById("summary").style.display="block";
+        document.getElementById("score").textContent = `You scored: ${score}/${questions.length}`;
+        const percent = (score/questions.length)*100;
+        let feedback="";
+        if(percent===100) feedback="Excellent! Perfect score.";
+        else if(percent>=70) feedback="Great job! You have strong knowledge.";
+        else if(percent>=40) feedback="Not bad, but you can improve.";
+        else feedback="Keep practicing, you’ll get better!";
+        document.getElementById("feedback").textContent=feedback;
+      }
+    }
+
+    function checkAnswer(i){
+      if(i===questions[current].answer){
+        score++;
+        document.getElementById("result").textContent="✅ Correct!";
+      } else {
+        document.getElementById("result").textContent="❌ Wrong!";
+      }
+      current++;
+      setTimeout(loadQuestion,1000);
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
